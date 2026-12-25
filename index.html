@@ -262,6 +262,40 @@
     display:block;
     pointer-events:none;
   }
+  /* --- tap the heart: it glides to the centre, the code card goes away --- */
+  .card{transition:opacity .26s ease,transform .26s ease}
+  .card.away{opacity:0;transform:scale(.96);pointer-events:none}
+  .heart-wrap{transform-origin:50% 50%}
+  .heart-wrap.ready{cursor:pointer}
+  .stage.focused{
+    position:absolute;inset:0;
+    display:block;
+    max-width:none;
+    max-height:none;
+    padding:0;
+    overflow:visible;
+  }
+  .stage.focused .row{
+    position:absolute;
+    left:50%;top:50%;
+    width:min(62vmin,300px,44vh);
+    max-width:none;
+    margin:0;
+    display:block;
+    transform:translate(-50%,-50%);
+  }
+  .stage.focused .card{display:none}
+  .stage.focused .heart-wrap{width:100%}
+  .stage.focused .msg{
+    position:absolute;
+    left:0;right:0;
+    padding:0 clamp(10px,4vw,26px);
+    top:calc(50% + min(62vmin,300px,44vh) / 2 + clamp(8px,2.4vh,22px));
+  }
+  @media (max-height:540px){
+    .stage.focused .line-en{font-size:clamp(18px,5.4vmin,34px)}
+    .stage.focused .line-ar{font-size:clamp(22px,6.4vmin,38px)}
+  }
   @media (prefers-reduced-motion:reduce){
     .beat{animation:none}
     .heart-glow.pulse{animation:none}
@@ -386,6 +420,9 @@ const CODE_LINES = [
   var rLetter = document.getElementById('rletter');
   var heartSvg = document.querySelector('.heart-wrap svg');
   var heartGlow = document.getElementById('heartglow');
+  var heartWrap = document.querySelector('.heart-wrap');
+  var cardEl = document.querySelector('.card');
+  var stageEl = document.querySelector('.stage');
   var segEls = [].slice.call(document.querySelectorAll('[data-seg]'));
   var segPaths = segEls.map(function (g) { return [].slice.call(g.querySelectorAll('.stroke')); });
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -915,8 +952,52 @@ const CODE_LINES = [
     frame(ts - t0);
     if (ts - t0 < RUN_END) {
       raf = requestAnimationFrame(loop);
+    } else {
+      armHeart();
     }
   }
+
+  var canFocus = false, focused = false;
+
+  function armHeart() {
+    if (canFocus) return;
+    canFocus = true;
+    heartWrap.classList.add('ready');
+  }
+
+  function flip(el, from, to) {
+    var dx = (from.left + from.width / 2) - (to.left + to.width / 2);
+    var dy = (from.top + from.height / 2) - (to.top + to.height / 2);
+    var sc = to.width ? from.width / to.width : 1;
+    if (!dx && !dy && Math.abs(sc - 1) < 0.001) return;
+    el.style.transformOrigin = '50% 50%';
+    el.style.transition = 'none';
+    el.style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px) scale(' + sc.toFixed(4) + ')';
+    void el.offsetWidth;
+    requestAnimationFrame(function () {
+      el.style.transition = 'transform 880ms cubic-bezier(.22,.86,.22,1)';
+      el.style.transform = 'translate(0px,0px) scale(1)';
+    });
+  }
+
+  function focusHeart() {
+    if (!canFocus || focused) return;
+    focused = true;
+    var m0 = msgEl.getBoundingClientRect();
+    cardEl.classList.add('away');
+    var go = function () {
+      var h0 = heartWrap.getBoundingClientRect();
+      stageEl.classList.add('focused');
+      if (reduced) return;
+      var h1 = heartWrap.getBoundingClientRect();
+      var m1 = msgEl.getBoundingClientRect();
+      flip(heartWrap, h0, h1);
+      flip(msgEl, m0, m1);
+    };
+    if (reduced) go(); else setTimeout(go, 170);
+  }
+
+  heartWrap.addEventListener('click', focusHeart);
 
   function reset() {
     cancelAnimationFrame(raf);
@@ -944,6 +1025,15 @@ const CODE_LINES = [
     lineAr.style.opacity = 0;
     lineAr.style.transform = 'translateY(5px)';
     codeEl.innerHTML = '';
+    if (cardEl) cardEl.classList.remove('away');
+    if (stageEl) stageEl.classList.remove('focused');
+    heartWrap.classList.remove('ready');
+    heartWrap.style.transition = 'none';
+    heartWrap.style.transform = '';
+    msgEl.style.transition = 'none';
+    msgEl.style.transform = '';
+    canFocus = false;
+    focused = false;
     for (var k = 0; k < segPaths.length; k++) {
       for (var j = 0; j < segPaths[k].length; j++) {
         segPaths[k][j].style.strokeDashoffset = segLens[k][j];
@@ -1105,6 +1195,7 @@ const CODE_LINES = [
     msgText.textContent = MESSAGE;
     lineAr.style.opacity = 1;
     lineAr.style.transform = 'none';
+    armHeart();
   } else {
     play();
   }
