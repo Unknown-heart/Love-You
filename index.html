@@ -4,13 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="I Love you — غزالي يا غزالي">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#070709">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="I Love you">
 <meta property="og:title" content="I Love you">
 <meta property="og:description" content="غزالي يا غزالي">
-<meta property="og:url" content="https://ghost7448.github.io/Love-You/">
-<meta property="og:image" content="https://ghost7448.github.io/Love-You/preview.jpg">
-<meta property="og:image:secure_url" content="https://ghost7448.github.io/Love-You/preview.jpg">
+<meta property="og:url" content="https://unknown-heart.github.io/Love-You/">
+<meta property="og:image" content="https://unknown-heart.github.io/Love-You/preview.jpg">
+<meta property="og:image:secure_url" content="https://unknown-heart.github.io/Love-You/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,11 +24,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="I Love you">
 <meta name="twitter:description" content="غزالي يا غزالي">
-<meta name="twitter:image" content="https://ghost7448.github.io/Love-You/preview.jpg">
-<link rel="image_src" href="https://ghost7448.github.io/Love-You/preview.jpg">
+<meta name="twitter:image" content="https://unknown-heart.github.io/Love-You/preview.jpg">
+<link rel="image_src" href="https://unknown-heart.github.io/Love-You/preview.jpg">
 <title>I Love you</title>
 <style>
-  /* Aref Ruqaa (Ruq'ah), Arabic subset, embedded so the page stays a single file */
+   
   @font-face{
     font-family:"ArefRuqaa";
     font-style:normal;
@@ -45,8 +51,6 @@
   *{box-sizing:border-box}
   ::selection{background:#ff3b4e;color:#fff}
   ::-moz-selection{background:#ff3b4e;color:#fff}
-  /* the page is exactly one screen: nothing to scroll, no rubber-band into
-     empty space on a phone, and no pull-to-refresh */
   html{height:100%;overflow:hidden;overscroll-behavior:none}
   body{
     margin:0;
@@ -67,7 +71,7 @@
     overflow:hidden;
     -webkit-tap-highlight-color:transparent;
   }
-  /* soft blurred glow behind everything */
+   
   .aura{
     position:fixed; inset:-20%;
     z-index:0;
@@ -78,7 +82,7 @@
     opacity:0;
     will-change:opacity;
   }
-  /* butterflies drift here, behind the card and the heart */
+   
   #flies{
     position:fixed; inset:0;
     z-index:1;
@@ -106,7 +110,7 @@
     max-width:460px;
     margin:0 auto;
   }
-  /* ---------- code card: a small dark window, like the video ---------- */
+   
   .card{
     position:relative;
     background:var(--card);
@@ -145,7 +149,7 @@
   }
   @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
   .cursor.off{display:none}
-  /* ---------- heart ---------- */
+   
   .heart-wrap{
     position:relative;
     width:100%;
@@ -153,8 +157,6 @@
     display:flex; align-items:center; justify-content:center;
   }
   .heart-wrap svg{width:100%;height:100%;overflow:visible}
-  /* the red light around the heart: it swells on every beat instead of
-     sitting still, and it is what you see the thumps with */
   .heart-glow{
     position:absolute;
     left:50%; top:50%;
@@ -164,8 +166,6 @@
     border-radius:50%;
     pointer-events:none;
     z-index:0;
-    /* a soft gradient does the blurring itself: a blur() filter on a layer this
-       big was being re-rendered on every frame of the pulse */
     background:
       radial-gradient(closest-side, rgba(255,84,112,.72), rgba(255,52,86,.40) 30%, rgba(255,44,78,.20) 50%, rgba(255,40,72,.09) 68%, rgba(255,40,72,.03) 83%, rgba(255,40,72,0) 97%);
     opacity:0;
@@ -205,7 +205,7 @@
     fill:none;stroke:#ff6b7f;stroke-width:7;opacity:0;
     filter:url(#soft);
   }
-  /* the R, sitting in the middle of the filled heart */
+   
   .rletter{
     opacity:0;
     -webkit-user-select:none;
@@ -219,9 +219,7 @@
     paint-order:stroke fill;
     filter:drop-shadow(0 1px 2px rgba(80,0,10,.45));
   }
-  /* the halo behind the heart is the glow now: a drop-shadow filter on an
-     svg whose group scales every beat re-rasterises it on every frame */
-  /* ---------- the two lines under the heart ---------- */
+   
   .msg{
     display:flex;
     flex-direction:column;
@@ -256,7 +254,7 @@
     opacity:0;
     will-change:opacity,transform;
   }
-  /* ---------- red sparks when the R lands ---------- */
+   
   #sparks{
     position:fixed;left:0;top:0;
     width:100%;height:100%;
@@ -341,28 +339,16 @@ const MESSAGE_AR = "غزالي يا غزالي";
 // 3) The letter that sits in the middle of the heart.
 const INITIAL = "R";
 
-// 4) The heartbeat you can hear. It is made by the page itself with the Web
-//    Audio API, so there is still no audio file and nothing loaded from
-//    outside. One soft "lub-dub" lands on every beat of the heart, starting
-//    the moment the heart starts beating, and it keeps going without ever
-//    stopping for as long as the page is open. The page tries to unlock sound on
-//    load; some browsers allow it after a link tap, while others still need a
-//    touch on the page. One touch is enough: it keeps retrying the unlock until
-//    the sound is really running and answers with a thump straight away.
-//    Touching never restarts the animation.
+// 4) The heartbeat you can hear: the page makes it itself, with no audio file.
+//    One touch on the page turns the sound on.
 const HEARTBEAT_SOUND = true;
 
 // 5) A burst of red sparks the moment the R lands in the heart.
 const SPARKS = true;
 
 // 6) The code that types itself out in the card on the left.
-//    Line 1 just types. From line 2 on, each line that lands does the next
-//    piece of the heart, so the code and the heart finish together.
-//    heart.initial('R') puts the letter in the heart as that line lands, and
-//    each say('...') line brings its own line of text in as it lands:
-//    English first, then Arabic.
-//    If you change INITIAL, MESSAGE or MESSAGE_AR, change the matching line
-//    below to match.
+//    If you change INITIAL, MESSAGE or MESSAGE_AR, change the matching
+//    line below to match.
 const CODE_LINES = [
   "const heart = new Heart();",
   "heart.drawBody();",
@@ -377,16 +363,15 @@ const CODE_LINES = [
   "say('غزالي يا غزالي');"
 ];
 
-/* ===================== nothing below needs editing ===================== */
+
 
 (function () {
-  // ---- pace: one clock drives the typing and the drawing together ----
-  var START_MS  = 350;    // a beat of quiet before anything moves
-  var LEAD_MS   = 45;     // breath before each line starts
-  var CHAR_MS   = 40;     // one character of code
-  var BREATH_MS = 45;     // breath at the end of each line
-  var AR_FADE_MS= 620;    // how long the Arabic line takes to fade in
-                          // (it lands exactly as its say line finishes)
+  var START_MS  = 350;    
+  var LEAD_MS   = 45;     
+  var CHAR_MS   = 40;     
+  var BREATH_MS = 45;     
+  var AR_FADE_MS= 620;    
+                          
 
   var codeEl = document.getElementById('code');
   var msgText = document.getElementById('msgtext');
@@ -408,7 +393,6 @@ const CODE_LINES = [
   lineAr.textContent = MESSAGE_AR;
   document.title = MESSAGE;
 
-  // ---- syntax colouring (tiny) ----
   var KW = {const:1,let:1,var:1,new:1,return:1,await:1,async:1,function:1,class:1,this:1,true:1,false:1,say:1};
   function esc(s) {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -434,7 +418,6 @@ const CODE_LINES = [
     return out;
   }
 
-  // ---- the schedule: one timeline for the typing and the heart ----
   var lineStart = [], charStart = [], lineEnd = [], t = START_MS;
   CODE_LINES.forEach(function (line) {
     lineStart.push(t);
@@ -446,7 +429,6 @@ const CODE_LINES = [
   });
   var CODE_END = lineEnd[lineEnd.length - 1];
 
-  // find the line that does a given job, so the picture follows the code
   function lineOf(re, from) {
     for (var i = from || 0; i < CODE_LINES.length; i++) {
       if (re.test(CODE_LINES[i])) return i;
@@ -459,18 +441,12 @@ const CODE_LINES = [
   var SAY_EN    = lineOf(/^say\(/);
   var SAY_AR    = lineOf(/^say\(/, SAY_EN + 1);
 
-  // the heart filling in, across its own line
   var FILL_AT  = FILL_LINE < 0 ? CODE_END : lineStart[FILL_LINE];
   var FILL_END = FILL_LINE < 0 ? CODE_END : lineEnd[FILL_LINE];
   var FILL_MS  = Math.max(1, FILL_END - FILL_AT);
-  // the beat starts as the heart.beat() line lands
   var BEAT_AT  = BEAT_LINE < 0 ? FILL_END : lineEnd[BEAT_LINE];
-  // the R arrives across its own heart.initial('R') line, fully in as it lands
   var R_AT     = R_LINE < 0 ? FILL_END : lineStart[R_LINE];
   var R_END    = R_LINE < 0 ? FILL_END : lineEnd[R_LINE];
-  // each say('...') line brings its own line of text in as it types:
-  // the English line types out across say('I Love you'), the Arabic fades
-  // in across say('غزالي يا غزالي'), and both are complete when it lands
   var MSG_AT   = SAY_EN < 0 ? CODE_END : charStart[SAY_EN];
   var MSG_END  = SAY_EN < 0 ? CODE_END : lineEnd[SAY_EN];
   var MSG_STEP = Math.max(1, (MSG_END - MSG_AT) / MESSAGE.length);
@@ -478,20 +454,15 @@ const CODE_LINES = [
   var AR_AT    = Math.max(SAY_AR < 0 ? AR_END : lineStart[SAY_AR], AR_END - AR_FADE_MS);
   var RUN_END  = CODE_END + 500;
 
-  /* ================= the heartbeat you can hear ================= */
-  // No audio file: two soft thumps per beat, made with the Web Audio API on
-  // the same two moments the heart's own animation swells (the "lub" and the
-  // "dub"). It starts the instant the heart starts beating and then runs on
-  // for as long as the page is open: one "lub-dub" every beat, never stopped.
-  var BEAT_PERIOD = 1.9;              // must match .beat in the CSS
-  var THUMP_1 = 0.09 * BEAT_PERIOD;   // the "lub"
-  var THUMP_2 = 0.27 * BEAT_PERIOD;   // the "dub"
+  var BEAT_PERIOD = 1.9;              
+  var THUMP_1 = 0.09 * BEAT_PERIOD;   
+  var THUMP_2 = 0.27 * BEAT_PERIOD;   
   var SND_LEVEL = 0.62;
-  var LOOKAHEAD = 1.2;                // seconds of beats queued in advance
+  var LOOKAHEAD = 1.2;                
 
   var AC = null, master = null, noiseBuf = null;
   var sndTimer = 0, sndT0 = 0, sndNext = 0, liveSrcs = [];
-  var beatWall = 0;                   // when the heart's beat began (ms)
+  var beatWall = 0;                   
 
   function audioCtx() {
     if (!HEARTBEAT_SOUND) return null;
@@ -502,7 +473,6 @@ const CODE_LINES = [
     master = AC.createGain();
     master.gain.value = SND_LEVEL;
     master.connect(AC.destination);
-    // a little low noise under each thump gives it a body, not a beep
     var n = Math.floor(AC.sampleRate * 0.25);
     noiseBuf = AC.createBuffer(1, n, AC.sampleRate);
     var d = noiseBuf.getChannelData(0);
@@ -513,8 +483,6 @@ const CODE_LINES = [
     return AC;
   }
 
-  // keep a handle on the sounds still ringing so a replay can cut them,
-  // without letting the list grow while the page sits open
   function track(node) {
     liveSrcs.push(node);
     node.onended = function () {
@@ -546,14 +514,12 @@ const CODE_LINES = [
   }
 
   function scheduleBeat() {
-    // Never queue a sound until the heart's animation has actually begun.
     if (!beatOn || !AC || AC.state !== 'running') return;
     var ahead = AC.currentTime + LOOKAHEAD;
     while (true) {
       var a = sndT0 + sndNext;
       if (a > ahead) break;
       if (a >= AC.currentTime - 0.05) {
-        // Match the heart's visible 9% and 27% swells, not the start of the cycle.
         thump(a + THUMP_1, 0.85, 0.34);
         thump(a + THUMP_2, 0.5, 0.30);
       }
@@ -572,32 +538,24 @@ const CODE_LINES = [
     liveSrcs = [];
   }
 
-  // how far into the heart's current beat cycle we are, in seconds
   function beatPhase() {
     return beatWall ? ((performance.now() - beatWall) % (BEAT_PERIOD * 1000)) / 1000 : 0;
   }
 
-  // one beat, then the next, for as long as the page is open: nothing ends it.
-  // `now` is set when the sound has just come on from a touch: that touch gets
-  // its thump at once, and the beat then joins the heart's own rhythm.
   function startHeartbeat(now) {
     if (!HEARTBEAT_SOUND || !beatOn) return;
     if (!audioCtx()) return;
     if (AC.state !== 'running') return;
     stopHeartbeat();
     if (now) {
-      // Answer the touch immediately, so nobody has to touch twice to hear it.
       var t = AC.currentTime + 0.02;
       thump(t, 0.85, 0.34);
       thump(t + (THUMP_2 - THUMP_1), 0.5, 0.30);
-      // then land on the heart's next swell, never crowding the thump just played
       var gap = (BEAT_PERIOD - beatPhase()) % BEAT_PERIOD;
       if (gap < 0.55) gap += BEAT_PERIOD;
       sndT0 = t;
       sndNext = gap;
     } else {
-      // line the first thump up with the heart's own beat, even when the sound
-      // only comes on a little after the heart started beating
       sndT0 = AC.currentTime + 0.02 - beatPhase();
       sndNext = 0;
     }
@@ -605,32 +563,22 @@ const CODE_LINES = [
     scheduleBeat();
   }
 
-  // Audio can be unlocked by a touch or key press, but the heartbeat is gated
-  // by beatOn, so no sound can be queued before the heart starts beating.
-  // Touches only unlock audio; they never reset or restart the animation.
-  var soundOn = false;      // the context is really running
-  var rebuilt = 0;          // contexts rebuilt inside a gesture
+  var soundOn = false;      
+  var rebuilt = 0;          
 
   function soundRunning() {
     if (!AC || AC.state !== 'running') return false;
     soundOn = true;
-    // The sound has come on while the heart is already beating: answer with a
-    // thump at once instead of waiting for the next beat. When the sound comes
-    // on before the beat, the beat itself starts it in time (see startHeartbeat).
     if (beatOn && !sndTimer) startHeartbeat(true);
     return true;
   }
 
-  // A context made before any gesture is the one Chrome refuses to start, even
-  // when resume() is called from inside one. A fresh context made inside the
-  // gesture comes up running, so this is what makes a single touch enough.
   function rebuildContext() {
     var old = AC;
     AC = null; master = null; noiseBuf = null;
     if (old) { try { old.close(); } catch (e) {} }
     if (!audioCtx()) return;
     soundRunning();
-    // some browsers report 'suspended' for a moment after the gesture ends
     setTimeout(function () { soundRunning(); }, 90);
     setTimeout(function () { soundRunning(); }, 350);
   }
@@ -642,34 +590,27 @@ const CODE_LINES = [
     var ctx = AC;
     var fromTouch = !!(ev && ev.isTrusted);
     var after = function () {
-      if (ctx !== AC) return;                    // already rebuilt
+      if (ctx !== AC) return;                    
       if (ctx.state === 'running') { soundRunning(); return; }
       if (fromTouch && rebuilt < 3) { rebuilt++; rebuildContext(); }
     };
     var p = null;
     try { p = ctx.resume(); } catch (e) { p = null; }
     if (p && p.then) p.then(after).catch(after); else after();
-    // the state can flip a moment after the gesture returns: keep checking, so
-    // the sound comes on with this touch and not the next one
     if (fromTouch) {
       [60, 150, 300, 600, 1000].forEach(function (ms) {
         setTimeout(function () { soundRunning(); }, ms);
       });
     }
   }
-  // every kind of input a phone can send: whichever one lands first is enough
   ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'click', 'keydown'].forEach(function (evName) {
     document.addEventListener(evName, unlock, { passive: true });
   });
-  // Try to unlock audio at page load. This can work when the page is opened
-  // from a user-tapped link on some browsers; others still need an in-page
-  // gesture. Sound stays gated on beatOn, so loading alone is always silent.
   unlock();
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) unlock();
   });
 
-  /* ================= red sparks when the R lands ================= */
   var burstSparks = (function () {
     var cv = document.getElementById('sparks');
     if (!SPARKS || reduced || !cv || !cv.getContext) {
@@ -678,7 +619,6 @@ const CODE_LINES = [
     var ctx = cv.getContext('2d');
     var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     var W = 0, H = 0, parts = [], rings = [], flashes = [], raf = 0, last = 0;
-    // only the box the sparks are actually in gets cleared and redrawn
     var dirty = null;
     function markD(x, y, r) {
       if (!dirty) { dirty = { x0: x - r, y0: y - r, x1: x + r, y1: y + r }; return; }
@@ -701,7 +641,6 @@ const CODE_LINES = [
     resize();
     window.addEventListener('resize', resize);
 
-    // red, and only red: every shade here is the same red, darker or brighter
     var PAL = ['#ff3b4e', '#ff2b3f', '#ff5566', '#ff1f33'];
     function rnd(a, b) { return a + Math.random() * (b - a); }
 
@@ -729,7 +668,6 @@ const CODE_LINES = [
       if (!raf) { last = 0; raf = requestAnimationFrame(tick); }
     }
 
-    // a small burst of sparks out of a point on the page, for every touch
     function burstAt(cx, cy, o) {
       o = o || {};
       var n = o.n || 16;
@@ -846,7 +784,6 @@ const CODE_LINES = [
     };
   })();
 
-  /* ================= a spark off the finger on every touch ================= */
   var lastSpark = { x: -9999, y: -9999, t: -9999 };
   function sparkAt(ev) {
     if (!SPARKS || reduced) return;
@@ -857,7 +794,6 @@ const CODE_LINES = [
     else if (typeof ev.clientX === 'number' && typeof ev.clientY === 'number') { x = ev.clientX; y = ev.clientY; }
     if (x === null || y === null) return;
     var now = performance.now();
-    // a phone reports the same touch twice (pointer + touch); one burst per touch
     if (now - lastSpark.t < 120 && Math.abs(x - lastSpark.x) < 10 && Math.abs(y - lastSpark.y) < 10) return;
     lastSpark = { x: x, y: y, t: now };
     burstSparks.burstAt(x, y, { n: 16, size: 26 });
@@ -865,8 +801,6 @@ const CODE_LINES = [
   document.addEventListener('pointerdown', sparkAt, { passive: true });
   document.addEventListener('touchstart', sparkAt, { passive: true });
 
-  // each heart piece draws across the line that names it, so the drawing
-  // and the typing stay one continuous run
   var DRAW_FROM = 1;
   var segStart = [], segEnd = [];
   segPaths.forEach(function (paths, k) {
@@ -876,7 +810,6 @@ const CODE_LINES = [
     segEnd.push(lineStart[b]);
   });
 
-  // ---- heart prep ----
   var segLens = segPaths.map(function (paths) {
     return paths.map(function (p) {
       var len = p.getTotalLength();
@@ -891,7 +824,6 @@ const CODE_LINES = [
     return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
   }
 
-  // ---- code card ----
   var lastKey = '';
   function renderCode(counts, cur) {
     var key = counts.join(',') + '|' + cur;
@@ -922,7 +854,6 @@ const CODE_LINES = [
     return { counts: counts, cur: cur };
   }
 
-  // ---- the two lines under the heart ----
   var msgState = -1, lastArA = -1, lastFill = -1, lastR = -1;
   function renderTexts(e) {
     var n = e < MSG_AT ? 0 : Math.min(MESSAGE.length, Math.floor((e - MSG_AT) / MSG_STEP) + 1);
@@ -933,7 +864,6 @@ const CODE_LINES = [
     msgCursor.classList.toggle('off', e < MSG_AT || n >= MESSAGE.length);
 
     var a = clamp01((e - AR_AT) / AR_FADE_MS);
-    // only touch the style when the value really moved
     if (Math.abs(a - lastArA) > 0.005) {
       lastArA = a;
       lineAr.style.opacity = a;
@@ -944,11 +874,9 @@ const CODE_LINES = [
   var beatOn = false, litOn = false, sparked = false;
 
   function frame(e) {
-    // typing
     var st = typeState(e);
     renderCode(st.counts, st.cur);
 
-    // the heart, piece by piece, in step with the lines
     for (var k = 0; k < segPaths.length; k++) {
       var p = clamp01((e - segStart[k]) / Math.max(1, segEnd[k] - segStart[k]));
       var ep = easeInOut(p);
@@ -957,7 +885,6 @@ const CODE_LINES = [
       }
     }
 
-    // fill, across the heart.fill('red') line
     var f = clamp01((e - FILL_AT) / FILL_MS);
     if (Math.abs(f - lastFill) > 0.005) {
       lastFill = f;
@@ -966,15 +893,12 @@ const CODE_LINES = [
       shine.style.opacity = 0.5 * f;
       aura.style.opacity = f;
     }
-    // the R, across its own heart.initial('R') line
     var r = clamp01((e - R_AT) / Math.max(1, R_END - R_AT));
     var re = easeInOut(r);
     if (Math.abs(re - lastR) > 0.005) { lastR = re; rLetter.style.opacity = re; }
-    // the sparks, the instant the R is all the way in
     if (e >= R_END && !sparked) { sparked = true; burstSparks.burst(); }
     if (f > 0 && !litOn) { litOn = true; heartSvg.classList.add('lit'); if (heartGlow) heartGlow.classList.add('lit'); }
     if (e >= BEAT_AT && !beatOn) {
-      // Mark the visual beat first; the audio scheduler refuses to run without it.
       beatOn = true;
       beatWall = performance.now();
       hgroup.classList.add('beat');
@@ -982,7 +906,6 @@ const CODE_LINES = [
       startHeartbeat();
     }
 
-    // the message
     renderTexts(e);
   }
 
@@ -1033,24 +956,15 @@ const CODE_LINES = [
     raf = requestAnimationFrame(loop);
   }
 
-  // Start once on load. Touches only unlock audio; they never restart it.
-
-
-  /* ================= butterflies drifting in the background ================= */
   (function butterflies() {
     var canvas = document.getElementById('flies');
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext('2d');
-    // soft blobs never needed a retina buffer: the lower resolution is a big
-    // cut in fill work on a phone and cannot be seen
     var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     var W = 0, H = 0;
     var flies = [];
     var COUNT = 9;
 
-    // one small pre-blurred sprite per wing colour, drawn behind each butterfly,
-    // instead of a canvas shadowBlur on every shape (shadowBlur is the single
-    // most expensive thing a 2d canvas can be asked to do per frame)
     function glowSprite(rgb) {
       var g = 64, c = document.createElement('canvas');
       c.width = c.height = g;
@@ -1153,8 +1067,6 @@ const CODE_LINES = [
     var last = 0;
     function frame(ts) {
       requestAnimationFrame(frame);
-      // drift at ~30fps instead of 60: these are slow soft shapes, the eye
-      // cannot tell, and it halves the work the page does every second
       if (document.hidden || ts - last < 32) return;
       var dt = Math.min((ts - last) / 1000, 0.06);
       last = ts;

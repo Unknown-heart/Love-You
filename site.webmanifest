@@ -1,0 +1,11 @@
+{
+  "name": "I Love you",
+  "short_name": "I Love you",
+  "icons": [
+    { "src": "favicon-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "theme_color": "#070709",
+  "background_color": "#070709",
+  "display": "standalone"
+}
