@@ -3,7 +3,7 @@
 <head>
 <meta name="google" content="notranslate">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="I Love you — غزالي يا غزالي">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
@@ -301,7 +301,10 @@
     .beat{animation:none}
     .heart-glow.pulse{animation:none}
   }
-</style>
+
+    /* Keep normal scrolling and taps, but disable browser pinch/double-tap zoom. */
+    html, body { touch-action: pan-x pan-y; }
+  </style>
 </head>
 <body>
 <div class="aura" id="aura"></div>
